@@ -1,0 +1,20 @@
+Voucher Date,Voucher No,Party Name,Narration,Payment,Receipt,Ref/Invoice No
+2026-01-01,PV-0101,Acme Supplies Pvt. Ltd.,Office furniture - invoice INV-1043,118000.00,,INV-1043
+2026-01-03,PV-0102,Cafe Coffee Day,Client meeting coffee,250.00,,
+2026-01-03,PV-0103,Cafe Coffee Day,Client meeting coffee,250.00,,
+2026-01-05,PV-0104,Amazon Web Services,AWS cloud hosting Jan,12450.75,,AWS-JAN-26
+2026-01-06,RV-0101,Globex Corporation,Receipt against INV-S-221,,250000.00,INV-S-221
+2026-01-06,PV-0105,Zenith Travels,Flight BLR-DEL for sales team,36800.00,,ZT-8841
+2026-01-10,PV-0106,Salary Payable,Salary for January 2026,485000.00,,
+2026-01-12,PV-0107,Uber India,Local conveyance,642.30,,
+2026-01-13,RV-0102,Razorpay,Razorpay settlement RZP-SETL-0114 (Hooli order 7781),,60000.00,RZP-SETL-0114
+2026-01-13,RV-0103,Razorpay,Razorpay settlement RZP-SETL-0114 (Pied Piper order 7790),,38230.40,RZP-SETL-0114
+2026-01-15,PV-0108,Prestige Estates,Office rent January,150000.00,,
+2026-01-17,PV-0109,BESCOM,Electricity Dec-Jan,8940.00,,
+2026-01-20,PV-0110,GST Department,GST payment for December,54000.00,,CPIN26012000123
+2026-01-21,PV-0111,Acme Supplies Pvt. Ltd.,Printer cartridges - invoice INV-1061,23000.00,,INV-1061
+2026-01-23,PV-0112,Amazon Seller Services,Office supplies,3499.00,,
+2026-01-26,RV-0104,Initech LLC,Receipt against INV-S-230,,120000.00,INV-S-230
+2026-01-28,PV-0113,GitHub,GitHub Team plan,1764.00,,
+2026-01-29,PV-0114,Stark Industries,Cheque 000457 issued - equipment,40000.00,,000457
+2026-01-31,RV-0105,Globex Corporation,Receipt against INV-S-235,,75000.00,INV-S-235

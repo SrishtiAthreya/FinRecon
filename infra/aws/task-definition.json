@@ -1,0 +1,37 @@
+{
+  "family": "finrecon-backend",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/finrecon-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/finrecon-backend-task",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/finrecon-backend:${IMAGE_TAG}",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
+      "environment": [
+        { "name": "STORAGE_TYPE", "value": "s3" },
+        { "name": "S3_BUCKET", "value": "${S3_BUCKET}" },
+        { "name": "AWS_REGION", "value": "${AWS_REGION}" },
+        { "name": "DB_URL", "value": "jdbc:mysql://${RDS_ENDPOINT}:3306/finrecon?sslMode=REQUIRED&serverTimezone=UTC&characterEncoding=UTF-8" },
+        { "name": "DB_USERNAME", "value": "finrecon" },
+        { "name": "CORS_ORIGINS", "value": "https://${APP_DOMAIN}" }
+      ],
+      "secrets": [
+        { "name": "DB_PASSWORD", "valueFrom": "arn:aws:secretsmanager:${AWS_REGION}:${AWS_ACCOUNT_ID}:secret:finrecon/db-password" },
+        { "name": "JWT_SECRET", "valueFrom": "arn:aws:secretsmanager:${AWS_REGION}:${AWS_ACCOUNT_ID}:secret:finrecon/jwt-secret" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/finrecon-backend",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}
