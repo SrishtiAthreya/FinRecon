@@ -7,6 +7,20 @@ decision, and reports whether each month **tallies**. Every decision is recorded
 
 **Stack:** Java 21 · Spring Boot 3.4 · Spring Security (JWT) · JPA/Hibernate · Flyway · MySQL 8 · React 18 + TypeScript (Vite, Recharts) · Docker · AWS (ECS Fargate, RDS, S3, Secrets Manager)
 
+## Run locally
+
+**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running). Nothing else needs installing.
+
+```bash
+git clone https://github.com/SrishtiAthreya/FinRecon.git
+cd FinRecon
+cp .env.example .env            # Windows: copy .env.example .env  (the defaults work for local use)
+docker compose up --build
+```
+
+Open **<http://localhost:3000>** and register an organization to sign in. API docs: <http://localhost:8080/swagger-ui.html>.
+The first build takes a few minutes. Stop with `docker compose down`. To try it with realistic data, see [Try the demo dataset](#try-the-demo-dataset).
+
 ---
 
 ## What it does
@@ -67,11 +81,7 @@ groups (one bank payment settling several invoices) with a bounded subset-sum se
 ## Running it
 
 ### Option A — Docker (everything)
-```bash
-cp .env.example .env            # optional; defaults work locally
-docker compose up --build
-```
-UI → http://localhost:3000 · API docs → http://localhost:8080/swagger-ui.html
+See [Run locally](#run-locally) at the top: copy `.env.example` to `.env`, then `docker compose up --build`.
 
 ### Option B — Local development
 Prerequisites: Java 21, Maven 3.9+, Node 20+, MySQL 8 (or just `docker compose up mysql`).
